@@ -99,3 +99,28 @@ workstreams cannot overwrite each other.
 ## Sprint Discipline
 
 Every sprint should have: **Goal · Tasks · Deliverables · Definition of Done · Review · Next sprint.**
+
+## Deployment
+
+- Working branch: feature/role-dashboards
+- Production branch: deploy/deployment (to be created; follow-up)
+- Server: webloom@165.245.251.183 (alphaone-prod-01)
+- Server checkout: /opt/webloom/tafi/
+- Compose (canonical, in repo): deploy/docker-compose.server.yml
+- Compose (on server): /opt/webloom/tafi/docker-compose.server.yml
+- Images: tafi-api:prod, tafi-web:prod (built locally, transferred as a tar via docker save/load — NOT built on the server)
+- Volumes: tafi_tafi_db_data, tafi_tafi_redis_data
+- Public URL: http://165.245.251.183 (shared Caddy, IP-only for now)
+- Health endpoint: GET /health
+- Shared Caddyfile: /opt/webloom/rental-management-system/Caddyfile (owner: AlphaOne — read-only for Tafi)
+- Stack: FastAPI + SQLAlchemy + Postgres + Redis + Celery + React 19 + Vite + Tailwind + Radix UI
+
+**WARNING — shared droplet with AlphaOne**
+- Never edit the `alphaone.africa` or `api.alphaone.africa` Caddyfile blocks
+- Never restart `rental_caddy` (reload only)
+- Never restart `rental_backend`, `rental_frontend`, `rental_postgres`, `rental_redis`
+
+Pointers:
+- See docs/DEPLOYMENT_RULES.md (governance)
+- See docs/DEPLOYMENT.md (runbook)
+- See docs/architecture/deployment.md (conceptual foundation — superseded by DEPLOYMENT.md for the parts that now exist)
